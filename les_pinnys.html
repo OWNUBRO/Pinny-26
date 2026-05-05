@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Pinnys — Awards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a84c;--gold-l:#f0d78a;--gold-d:#8a6820;
+  --cream:#f5edda;--cream-d:#c9b88a;--cream-dim:#8a7a5a;
+  --bg:#080603;--bg2:#110d05;--bg3:#1a1408;--bg4:#221b0a;
+  --br:rgba(201,168,76,0.2);--brb:rgba(201,168,76,0.55);
+}
+html,body{min-height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:var(--cream)}
+body{overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 50% -10%,rgba(201,168,76,0.08) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 40% at 80% 80%,rgba(201,168,76,0.04) 0%,transparent 50%);
+  pointer-events:none;z-index:0}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;background:rgba(8,6,3,0.93);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--br)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--gold-l);letter-spacing:0.06em}
+.nav-logo em{font-style:italic;color:var(--cream-d);font-size:1.05rem;margin-left:4px}
+.nav-r{display:flex;align-items:center;gap:8px}
+.nav-tabs{display:flex;gap:2px;background:rgba(201,168,76,0.06);border:0.5px solid var(--br);border-radius:8px;padding:3px}
+.ntab{padding:6px 18px;border:none;background:transparent;color:var(--cream-dim);font-size:11px;font-family:'Jost',sans-serif;font-weight:500;cursor:pointer;border-radius:6px;letter-spacing:0.1em;text-transform:uppercase;transition:all .2s}
+.ntab.on{background:var(--gold);color:#080603}
+.ntab:hover:not(.on){color:var(--cream);background:rgba(201,168,76,0.12)}
+.lock-btn{background:none;border:0.5px solid var(--br);border-radius:6px;padding:6px 14px;color:var(--cream-dim);font-size:11px;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s;letter-spacing:0.06em;text-transform:uppercase}
+.lock-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lock-btn.unlocked{border-color:rgba(80,160,80,0.5);color:#80c080}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 64px);margin-top:64px;padding:2.5rem 2rem;max-width:880px;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+.page.on{display:block}
+
+/* HERO */
+.hero{text-align:center;padding:3rem 0 2.5rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:0.5px;background:var(--gold);opacity:.5}
+h1.pinnys{font-family:'Cormorant Garamond',serif;font-size:5.5rem;font-weight:300;color:var(--gold-l);line-height:1;letter-spacing:0.02em}
+h1.pinnys em{font-style:italic;color:var(--cream);display:block;font-size:4.5rem}
+.hero-rule{width:80px;height:0.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.5rem auto}
+.hero-sub{color:var(--cream-dim);font-size:.88rem;font-weight:300;letter-spacing:0.05em}
+
+/* STATUS */
+.status-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 16px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;border:0.5px solid;margin-bottom:2rem}
+.status-open{background:rgba(40,100,40,0.18);border-color:rgba(80,180,80,0.35);color:#90d890}
+.status-closed{background:rgba(100,40,40,0.18);border-color:rgba(180,80,80,0.35);color:#d89090}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.status-open .dot{background:#70c870;animation:blink 2s infinite}
+.status-closed .dot{background:#c87070}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* CAT CARDS */
+.cat-grid{display:flex;flex-direction:column;gap:2rem}
+.cat-card{background:var(--bg2);border:0.5px solid var(--br);border-radius:16px;overflow:hidden;transition:border-color .3s}
+.cat-card:hover{border-color:rgba(201,168,76,0.38)}
+.cat-head{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;background:rgba(201,168,76,0.04);border-bottom:0.5px solid var(--br)}
+.cat-name-h{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--gold-l);letter-spacing:0.03em}
+.voted-tag{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#70c870;background:rgba(40,100,40,0.2);border:0.5px solid rgba(80,180,80,0.3);padding:3px 10px;border-radius:20px}
+
+/* NOMINEES GRID */
+.nominees-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.75rem;padding:1.25rem}
+.nom-card{position:relative;border:0.5px solid var(--br);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .25s;background:var(--bg3)}
+.nom-card:hover{border-color:rgba(201,168,76,0.48);transform:translateY(-2px)}
+.nom-card.selected{border-color:var(--gold);background:rgba(201,168,76,0.07)}
+.nom-card.is-voted{pointer-events:none}
+.nom-art{width:100%;aspect-ratio:1;background:var(--bg4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:2.5rem;color:rgba(201,168,76,0.25)}
+.nom-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.audio-btn{position:absolute;bottom:7px;right:7px;width:28px;height:28px;border-radius:50%;background:rgba(8,6,3,0.82);border:0.5px solid var(--brb);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;z-index:3}
+.audio-btn svg{width:11px;height:11px;fill:var(--gold);pointer-events:none}
+.audio-btn:hover,.audio-btn.playing{background:var(--gold)}
+.audio-btn:hover svg,.audio-btn.playing svg{fill:#080603}
+.nom-check{position:absolute;top:7px;left:7px;width:22px;height:22px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0);transition:all .2s;z-index:3}
+.nom-card.selected .nom-check{opacity:1;transform:scale(1)}
+.nom-check svg{width:11px;height:11px;fill:#080603;pointer-events:none}
+.nom-info{padding:.7rem .8rem}
+.nom-title{font-size:12px;font-weight:500;color:var(--cream);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nom-artist{font-size:11px;color:var(--cream-dim);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vote-row{display:flex;justify-content:flex-end;padding:.25rem 1.25rem 1.25rem}
+.vote-btn{padding:9px 26px;background:var(--gold);color:#080603;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.vote-btn:hover{background:var(--gold-l)}
+.vote-btn:disabled{background:rgba(201,168,76,0.14);color:var(--cream-dim);cursor:default}
+
+/* RESULTS */
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-l);margin-bottom:.25rem;font-weight:300}
+.page-sub{color:var(--cream-dim);font-size:12px;margin-bottom:2rem;font-weight:300;letter-spacing:0.03em}
+.res-grid{display:flex;flex-direction:column;gap:1.5rem}
+.res-card{background:var(--bg2);border:0.5px solid var(--br);border-radius:16px;overflow:hidden}
+.res-head{display:flex;justify-content:space-between;align-items:center;padding:.875rem 1.5rem;border-bottom:0.5px solid var(--br);background:rgba(201,168,76,0.04)}
+.res-head h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold-l);font-weight:400}
+.res-total{font-size:11px;color:var(--cream-dim)}
+.res-body{padding:1rem 1.5rem;display:flex;flex-direction:column;gap:.65rem}
+.res-row{display:flex;align-items:center;gap:.875rem}
+.res-rank{font-size:15px;width:22px;text-align:center;flex-shrink:0}
+.res-thumb{width:36px;height:36px;border-radius:6px;background:var(--bg4);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:rgba(201,168,76,.3)}
+.res-thumb img{width:100%;height:100%;object-fit:cover}
+.res-info{flex:1;min-width:0}
+.res-name{font-size:13px;font-weight:500;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-artist{font-size:11px;color:var(--cream-dim)}
+.res-bar-wrap{height:3px;background:rgba(201,168,76,0.1);border-radius:2px;margin-top:4px}
+.res-bar{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:2px;transition:width .8s ease}
+.res-pct{font-size:12px;font-weight:500;color:var(--gold);min-width:36px;text-align:right}
+.winner-crown{font-size:10px;color:#f0d050;background:rgba(240,208,80,0.1);border:0.5px solid rgba(240,208,80,0.3);padding:2px 8px;border-radius:20px;letter-spacing:0.05em}
+
+/* ADMIN */
+.a-card{background:var(--bg2);border:0.5px solid var(--br);border-radius:16px;padding:1.5rem;margin-bottom:1.25rem}
+.a-card h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-l);font-weight:400;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--br);letter-spacing:0.03em}
+.fg{margin-bottom:.875rem}
+label.lbl{display:block;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:5px}
+input[type=text],input[type=password],select{width:100%;padding:10px 14px;background:rgba(201,168,76,0.06);border:0.5px solid var(--br);border-radius:8px;color:var(--cream);font-family:'Jost',sans-serif;font-size:13px;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,input[type=password]:focus,select:focus{border-color:var(--gold)}
+input::placeholder{color:rgba(201,168,76,0.28)}
+select option{background:#1a1408;color:var(--cream)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+
+.file-drop{border:0.5px dashed rgba(201,168,76,0.3);border-radius:8px;padding:.875rem;text-align:center;cursor:pointer;transition:all .2s;background:rgba(201,168,76,0.02)}
+.file-drop:hover{border-color:var(--gold);background:rgba(201,168,76,0.06)}
+.file-drop input{display:none}
+.fdlabel{font-size:12px;color:var(--cream-dim);cursor:pointer;pointer-events:none}
+.fdlabel span{color:var(--gold)}
+.fname{font-size:11px;color:#80c080;margin-top:4px}
+
+.btn-gold{display:inline-flex;align-items:center;gap:6px;padding:10px 24px;background:var(--gold);color:#080603;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-outline{display:inline-flex;align-items:center;gap:6px;padding:10px 24px;background:transparent;color:var(--gold);border:0.5px solid var(--brb);border-radius:8px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:rgba(201,168,76,0.1)}
+.ctrl-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+.ctrl-row button{flex:1;min-width:120px;padding:11px 18px;font-family:'Jost',sans-serif;font-size:11px;font-weight:500;cursor:pointer;border-radius:8px;letter-spacing:0.08em;text-transform:uppercase;transition:all .2s;border:0.5px solid}
+.c-open{background:rgba(40,100,40,0.18);color:#90d890;border-color:rgba(80,180,80,0.35)}
+.c-open:hover{background:rgba(40,100,40,0.35)}
+.c-close{background:rgba(100,40,40,0.18);color:#d89090;border-color:rgba(180,80,80,0.35)}
+.c-close:hover{background:rgba(100,40,40,0.35)}
+.c-reset{background:rgba(201,168,76,0.06);color:var(--cream-dim);border-color:var(--br)}
+.c-reset:hover{background:rgba(201,168,76,0.14)}
+
+.item-list{display:flex;flex-direction:column;gap:.4rem;max-height:230px;overflow-y:auto;margin-top:.75rem}
+.list-item{display:flex;align-items:center;gap:.6rem;padding:7px 10px;background:rgba(201,168,76,0.03);border-radius:7px;font-size:12px;border:0.5px solid var(--br)}
+.li-main{flex:1;min-width:0}
+.li-name{color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-sub{display:flex;gap:5px;margin-top:2px;align-items:center;flex-wrap:wrap}
+.li-cat{font-size:9px;color:var(--gold);background:rgba(201,168,76,0.1);padding:2px 7px;border-radius:20px}
+.li-audio{font-size:9px;color:#70c870}
+.rm{background:none;border:none;color:rgba(200,80,80,0.4);font-size:17px;cursor:pointer;padding:0 3px;transition:color .2s;line-height:1;flex-shrink:0}
+.rm:hover{color:#d06060}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.stat-box{background:rgba(201,168,76,0.05);border:0.5px solid var(--br);border-radius:10px;padding:.875rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-l);font-weight:300;line-height:1}
+.stat-lbl{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream-dim);margin-top:4px}
+
+.arm-cat{background:rgba(201,168,76,0.03);border:0.5px solid var(--br);border-radius:10px;overflow:hidden;margin-bottom:.6rem}
+.arm-head{padding:.6rem 1rem;border-bottom:0.5px solid var(--br);font-size:12px;font-weight:500;color:var(--gold-l);display:flex;justify-content:space-between;align-items:center}
+.arm-head span{color:var(--cream-dim);font-weight:300;font-size:11px}
+.arm-rows{padding:.6rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.arm-row{display:flex;align-items:center;gap:.6rem;font-size:12px}
+.arm-rank{width:18px;text-align:center;color:var(--cream-dim);flex-shrink:0;font-size:11px}
+.arm-name{flex:1;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.arm-bar-wrap{width:70px;height:4px;background:rgba(201,168,76,0.1);border-radius:2px;flex-shrink:0}
+.arm-bar{height:100%;background:var(--gold);border-radius:2px;transition:width .6s}
+.arm-pct{color:var(--gold);font-size:11px;min-width:50px;text-align:right;flex-shrink:0}
+
+/* PASSWORD MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(8,6,3,0.92);z-index:500;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.modal{background:var(--bg2);border:0.5px solid var(--brb);border-radius:16px;padding:2.5rem;width:340px;max-width:92vw;text-align:center}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold-l);margin-bottom:.4rem;font-weight:300}
+.modal p{color:var(--cream-dim);font-size:12px;margin-bottom:1.5rem;line-height:1.6}
+.modal input{width:100%;padding:12px 16px;background:rgba(201,168,76,0.06);border:0.5px solid var(--brb);border-radius:8px;color:var(--cream);font-family:'Jost',sans-serif;font-size:15px;outline:none;text-align:center;letter-spacing:0.25em;margin-bottom:.75rem}
+.modal-err{color:#d08080;font-size:12px;margin-bottom:.75rem;min-height:16px}
+.modal-btns{display:flex;gap:.75rem}
+.modal-btns button{flex:1}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--bg2);border:0.5px solid var(--brb);color:var(--gold-l);padding:10px 24px;border-radius:8px;font-size:12px;z-index:999;opacity:0;transition:all .3s;pointer-events:none;letter-spacing:0.04em;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:var(--cream-dim);font-size:12px;padding:2rem;opacity:.45;font-weight:300}
+.sep{height:0.5px;background:var(--br);margin:.875rem 0}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.22);border-radius:2px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">Les Pinnys<em>Awards</em></div>
+  <div class="nav-r">
+    <div class="nav-tabs">
+      <button class="ntab on" data-page="vote" onclick="gotoPage('vote',this)">Voter</button>
+      <button class="ntab" data-page="results" onclick="gotoPage('results',this)">Résultats</button>
+    </div>
+    <button class="lock-btn" id="admin-btn" onclick="openAdminModal()">⚙ Admin</button>
+  </div>
+</nav>
+
+<!-- VOTE PAGE -->
+<div class="page on" id="page-vote">
+  <div class="hero">
+    <div class="hero-eyebrow">Cérémonie des Awards</div>
+    <h1 class="pinnys">Les<em>Pinnys</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Votez pour vos favoris dans chaque catégorie · un seul vote par catégorie</p>
+  </div>
+  <div style="text-align:center" id="vote-status-wrap"></div>
+  <div class="cat-grid" id="vote-cats"></div>
+  <div style="height:3rem"></div>
+</div>
+
+<!-- RESULTS PAGE (public) -->
+<div class="page" id="page-results">
+  <h2 class="page-title">Résultats</h2>
+  <p class="page-sub">Classement en temps réel — mis à jour à chaque vote</p>
+  <div class="res-grid" id="pub-results"></div>
+  <div style="height:3rem"></div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="page-admin">
+  <h2 class="page-title">Panneau Admin</h2>
+  <p class="page-sub">Gérez les catégories, les nommés, les fichiers audio et le déroulement du vote</p>
+
+  <div class="a-card">
+    <h3>Contrôle du vote</h3>
+    <div id="admin-status-wrap" style="margin-bottom:1rem"></div>
+    <div class="ctrl-row">
+      <button class="c-open" onclick="openVote()">▶ Ouvrir les votes</button>
+      <button class="c-close" onclick="closeVote()">■ Fermer les votes</button>
+      <button class="c-reset" onclick="resetVotes()">↺ Réinitialiser</button>
+    </div>
+  </div>
+
+  <div class="a-card">
+    <h3>Statistiques</h3>
+    <div class="stats-grid" id="admin-stats-grid"></div>
+  </div>
+
+  <div class="a-card">
+    <h3>Résultats en direct</h3>
+    <div id="admin-results-live"></div>
+  </div>
+
+  <div class="a-card">
+    <h3>Nouvelle catégorie</h3>
+    <div class="fg">
+      <label class="lbl">Nom de la catégorie</label>
+      <input type="text" id="new-cat-name" placeholder="Ex : Chanson de l'année, Révélation…">
+    </div>
+    <button class="btn-gold" onclick="addCategory()">+ Ajouter</button>
+    <div class="sep"></div>
+    <label class="lbl">Catégories existantes</label>
+    <div class="item-list" id="admin-cat-list"></div>
+  </div>
+
+  <div class="a-card">
+    <h3>Nouveau nommé</h3>
+    <div class="row2">
+      <div class="fg">
+        <label class="lbl">Titre / Nom</label>
+        <input type="text" id="new-nom-title" placeholder="Ex : Blinding Lights">
+      </div>
+      <div class="fg">
+        <label class="lbl">Artiste (optionnel)</label>
+        <input type="text" id="new-nom-artist" placeholder="Ex : The Weeknd">
+      </div>
+    </div>
+    <div class="fg">
+      <label class="lbl">Catégorie</label>
+      <select id="new-nom-cat"><option value="">— Choisir —</option></select>
+    </div>
+    <div class="fg">
+      <label class="lbl">Pochette / Image (optionnel)</label>
+      <div class="file-drop" onclick="document.getElementById('img-up').click()">
+        <input type="file" id="img-up" accept="image/*" onchange="handleImg(this)">
+        <div class="fdlabel">Glisser ou <span>parcourir</span> — JPG, PNG, WebP</div>
+        <div class="fname" id="img-name"></div>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="lbl">Fichier audio (MP3, WAV, OGG…)</label>
+      <div class="file-drop" onclick="document.getElementById('audio-up').click()">
+        <input type="file" id="audio-up" accept="audio/*" onchange="handleAudio(this)">
+        <div class="fdlabel">Glisser ou <span>parcourir</span> — MP3, WAV, OGG</div>
+        <div class="fname" id="audio-name"></div>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="addNominee()">+ Ajouter le nommé</button>
+    <div class="sep"></div>
+    <label class="lbl">Nommés existants</label>
+    <div class="item-list" id="admin-nom-list"></div>
+  </div>
+
+  <div style="height:3rem"></div>
+</div>
+
+<!-- ADMIN PASSWORD MODAL -->
+<div class="modal-bg" id="pwd-modal" style="display:none">
+  <div class="modal">
+    <h2>Espace Admin</h2>
+    <p>Entrez le mot de passe pour accéder<br>au panneau d'administration</p>
+    <input type="password" id="pwd-inp" placeholder="••••••" onkeydown="if(event.key==='Enter')checkPwd()">
+    <div class="modal-err" id="pwd-err"></div>
+    <div class="modal-btns">
+      <button class="btn-outline" onclick="closePwdModal()">Annuler</button>
+      <button class="btn-gold" onclick="checkPwd()">Entrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════
+//  CONFIGURATION — changez le mot de passe ici
+// ════════════════════════════════════════════
+const ADMIN_PWD = 'pinnys2025';
+
+// ════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════
+const S = {
+  surveyOpen: false,
+  adminUnlocked: false,
+  categories: [],   // {id, name}
+  nominees: [],     // {id, catId, title, artist, imgData, audioData, audioName}
+  votes: {},        // "uid_catId" : nomineeId
+  userVotes: {},    // catId : nomineeId  (session locale)
+  pendingSel: {},   // catId : nomineeId  (sélection avant confirmation)
+  _audios: {}       // nomineeId : Audio
+};
+
+let _pendingImg = null;
+let _pendingAudio = null;
+let _pendingAudioName = '';
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+
+// ════════════════════════════════════════════
+//  AUDIO
+// ════════════════════════════════════════════
+let _curAudio = null, _curBtn = null;
+
+function playAudio(nomId, btn, evt){
+  if(evt){ evt.stopPropagation(); }
+  const nom = S.nominees.find(n=>n.id===nomId);
+  if(!nom||!nom.audioData) return;
+
+  if(_curAudio && _curBtn && _curBtn!==btn){
+    _curAudio.pause(); _curAudio.currentTime=0;
+    _curBtn.classList.remove('playing');
+    _curBtn.innerHTML = iconPlay();
+    _curAudio=null; _curBtn=null;
+  }
+
+  if(!S._audios[nomId]){
+    S._audios[nomId] = new Audio(nom.audioData);
+    S._audios[nomId].onended = ()=>{
+      btn.classList.remove('playing');
+      btn.innerHTML = iconPlay();
+      _curAudio=null; _curBtn=null;
+    };
+  }
+  const a = S._audios[nomId];
+  if(a.paused){
+    a.play(); btn.classList.add('playing'); btn.innerHTML=iconPause();
+    _curAudio=a; _curBtn=btn;
+  } else {
+    a.pause(); a.currentTime=0; btn.classList.remove('playing'); btn.innerHTML=iconPlay();
+    _curAudio=null; _curBtn=null;
+  }
+}
+
+function iconPlay(){ return `<svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>`; }
+function iconPause(){ return `<svg viewBox="0 0 10 12"><rect x="0" y="0" width="3.5" height="12"/><rect x="6.5" y="0" width="3.5" height="12"/></svg>`; }
+
+// ════════════════════════════════════════════
+//  FILE UPLOADS
+// ════════════════════════════════════════════
+function handleImg(input){
+  const f = input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = e=>{ _pendingImg=e.target.result; document.getElementById('img-name').textContent='✓ '+f.name; };
+  r.readAsDataURL(f);
+}
+function handleAudio(input){
+  const f = input.files[0]; if(!f) return;
+  _pendingAudioName = f.name;
+  document.getElementById('audio-name').textContent = '✓ '+f.name;
+  const r = new FileReader();
+  r.onload = e=>{ _pendingAudio=e.target.result; };
+  r.readAsDataURL(f);
+}
+
+// ════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════
+function gotoPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  if(btn) btn.classList.add('on');
+  render();
+}
+function openAdminModal(){
+  if(S.adminUnlocked){
+    gotoPage('admin', null); return;
+  }
+  document.getElementById('pwd-modal').style.display='flex';
+  setTimeout(()=>document.getElementById('pwd-inp').focus(),60);
+}
+function closePwdModal(){
+  document.getElementById('pwd-modal').style.display='none';
+  document.getElementById('pwd-inp').value='';
+  document.getElementById('pwd-err').textContent='';
+}
+function checkPwd(){
+  if(document.getElementById('pwd-inp').value===ADMIN_PWD){
+    S.adminUnlocked=true;
+    const btn=document.getElementById('admin-btn');
+    btn.classList.add('unlocked'); btn.textContent='⚙ Admin ✓';
+    closePwdModal(); toast('Accès admin accordé ✓');
+    gotoPage('admin',null);
+  } else {
+    document.getElementById('pwd-err').textContent='Mot de passe incorrect';
+    document.getElementById('pwd-inp').value='';
+    document.getElementById('pwd-inp').focus();
+  }
+}
+
+// ════════════════════════════════════════════
+//  VOTE CONTROLS
+// ════════════════════════════════════════════
+function openVote(){ S.surveyOpen=true; toast('Votes ouverts !'); render(); }
+function closeVote(){ S.surveyOpen=false; toast('Votes fermés.'); render(); }
+function resetVotes(){
+  if(!confirm('Réinitialiser tous les votes ? Action irréversible.')) return;
+  S.votes={}; S.userVotes={}; S.pendingSel={}; S._audios={};
+  toast('Votes réinitialisés.'); render();
+}
+
+// ════════════════════════════════════════════
+//  CATEGORIES
+// ════════════════════════════════════════════
+function addCategory(){
+  const v=document.getElementById('new-cat-name').value.trim();
+  if(!v){ toast('Entrez un nom de catégorie'); return; }
+  if(S.categories.find(c=>c.name.toLowerCase()===v.toLowerCase())){ toast('Catégorie déjà existante'); return; }
+  S.categories.push({id:uid(), name:v});
+  document.getElementById('new-cat-name').value='';
+  toast('Catégorie ajoutée !'); render();
+}
+function removeCategory(id){
+  if(!confirm('Supprimer cette catégorie et tous ses nommés ?')) return;
+  S.categories=S.categories.filter(c=>c.id!==id);
+  S.nominees=S.nominees.filter(n=>n.catId!==id);
+  render(); toast('Catégorie supprimée');
+}
+
+// ════════════════════════════════════════════
+//  NOMINEES
+// ════════════════════════════════════════════
+function addNominee(){
+  const title=document.getElementById('new-nom-title').value.trim();
+  const artist=document.getElementById('new-nom-artist').value.trim();
+  const catId=document.getElementById('new-nom-cat').value;
+  if(!title){ toast('Entrez un titre'); return; }
+  if(!catId){ toast('Choisissez une catégorie'); return; }
+  S.nominees.push({id:uid(), catId, title, artist, imgData:_pendingImg, audioData:_pendingAudio, audioName:_pendingAudioName});
+  ['new-nom-title','new-nom-artist'].forEach(id=>document.getElementById(id).value='');
+  ['img-name','audio-name'].forEach(id=>document.getElementById(id).textContent='');
+  ['img-up','audio-up'].forEach(id=>document.getElementById(id).value='');
+  _pendingImg=null; _pendingAudio=null; _pendingAudioName='';
+  toast('Nommé ajouté !'); render();
+}
+function removeNominee(id){
+  S.nominees=S.nominees.filter(n=>n.id!==id);
+  if(S._audios[id]){S._audios[id].pause();delete S._audios[id];}
+  render(); toast('Nommé retiré');
+}
+
+// ════════════════════════════════════════════
+//  VOTING
+// ════════════════════════════════════════════
+function selectNominee(catId, nomId){
+  if(!S.surveyOpen){ toast('Le vote est fermé pour le moment'); return; }
+  if(S.userVotes[catId]){ toast('Vous avez déjà voté dans cette catégorie'); return; }
+  S.pendingSel[catId]=nomId;
+  renderVoteTab();
+}
+function castVote(catId){
+  const nomId=S.pendingSel[catId];
+  if(!nomId){ toast('Sélectionnez un nommé d\'abord'); return; }
+  S.votes[uid()+'_'+catId]=nomId;
+  S.userVotes[catId]=nomId;
+  delete S.pendingSel[catId];
+  toast('Vote enregistré ✓'); render();
+}
+
+// ════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════
+function votesFor(nomId){ return Object.values(S.votes).filter(v=>v===nomId).length; }
+function totalInCat(catId){
+  const ids=S.nominees.filter(n=>n.catId===catId).map(n=>n.id);
+  return Object.values(S.votes).filter(v=>ids.includes(v)).length;
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+// ════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════
+function render(){ renderVoteTab(); renderPublicResults(); if(S.adminUnlocked) renderAdminPage(); }
+
+function renderVoteTab(){
+  document.getElementById('vote-status-wrap').innerHTML = S.surveyOpen
+    ? `<div class="status-pill status-open"><div class="dot"></div>Vote ouvert</div>`
+    : `<div class="status-pill status-closed"><div class="dot"></div>Vote fermé</div>`;
+
+  const el=document.getElementById('vote-cats');
+  if(!S.categories.length){ el.innerHTML='<p class="empty">Aucune catégorie définie</p>'; return; }
+
+  el.innerHTML=S.categories.map(cat=>{
+    const noms=S.nominees.filter(n=>n.catId===cat.id);
+    const uv=S.userVotes[cat.id], ps=S.pendingSel[cat.id], voted=!!uv;
+
+    const cards=noms.map(nom=>{
+      const isSel=(ps===nom.id||uv===nom.id);
+      const art=nom.imgData?`<img src="${nom.imgData}" alt="">`:`♪`;
+      const aBtn=nom.audioData?`<button class="audio-btn" id="ab-${nom.id}" onclick="playAudio('${nom.id}',this,event)">${iconPlay()}</button>`:'';
+      return `<div class="nom-card${isSel?' selected':''}${voted?' is-voted':''}" onclick="selectNominee('${cat.id}','${nom.id}')">
+        <div class="nom-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" stroke="#080603" stroke-width="2" fill="none"/></svg></div>
+        <div class="nom-art">${art}${aBtn}</div>
+        <div class="nom-info">
+          <div class="nom-title">${nom.title}</div>
+          ${nom.artist?`<div class="nom-artist">${nom.artist}</div>`:''}
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<div class="cat-card">
+      <div class="cat-head">
+        <span class="cat-name-h">${cat.name}</span>
+        ${voted?`<span class="voted-tag">✓ Voté</span>`:''}
+      </div>
+      <div class="nominees-grid">${noms.length?cards:`<p class="empty" style="grid-column:1/-1">Aucun nommé dans cette catégorie</p>`}</div>
+      ${!voted&&noms.length&&S.surveyOpen?`<div class="vote-row"><button class="vote-btn" ${!ps?'disabled':''} onclick="castVote('${cat.id}')">Confirmer mon vote</button></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderPublicResults(){
+  const el=document.getElementById('pub-results');
+  if(!S.categories.length){ el.innerHTML='<p class="empty">Aucune catégorie</p>'; return; }
+  const medals=['🏆','🥈','🥉'];
+  el.innerHTML=S.categories.map(cat=>{
+    const noms=S.nominees.filter(n=>n.catId===cat.id)
+      .map(n=>({...n,cnt:votesFor(n.id)})).sort((a,b)=>b.cnt-a.cnt);
+    const total=totalInCat(cat.id);
+    const rows=noms.map((n,i)=>{
+      const pct=total>0?Math.round(n.cnt/total*100):0;
+      const art=n.imgData?`<img src="${n.imgData}">`:`♪`;
+      return `<div class="res-row">
+        <span class="res-rank">${medals[i]||''}</span>
+        <div class="res-thumb">${art}</div>
+        <div class="res-info">
+          <div class="res-name">${n.title}${n.artist?` <span style="color:var(--cream-dim);font-weight:300">— ${n.artist}</span>`:''}</div>
+          <div class="res-bar-wrap"><div class="res-bar" style="width:${pct}%"></div></div>
+        </div>
+        <span class="res-pct">${pct}%</span>
+        ${i===0&&n.cnt>0?`<span class="winner-crown">Gagnant</span>`:''}
+      </div>`;
+    }).join('');
+    return `<div class="res-card">
+      <div class="res-head"><h3>${cat.name}</h3><span class="res-total">${total} vote${total!==1?'s':''}</span></div>
+      <div class="res-body">${noms.length?rows:'<p class="empty">Aucun nommé</p>'}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAdminPage(){
+  // status
+  document.getElementById('admin-status-wrap').innerHTML=S.surveyOpen
+    ?`<div class="status-pill status-open"><div class="dot"></div>Votes ouverts</div>`
+    :`<div class="status-pill status-closed"><div class="dot"></div>Votes fermés</div>`;
+
+  // stats
+  const tv=Object.keys(S.votes).length;
+  document.getElementById('admin-stats-grid').innerHTML=`
+    <div class="stat-box"><div class="stat-num">${S.categories.length}</div><div class="stat-lbl">Catégories</div></div>
+    <div class="stat-box"><div class="stat-num">${S.nominees.length}</div><div class="stat-lbl">Nommés</div></div>
+    <div class="stat-box"><div class="stat-num">${tv}</div><div class="stat-lbl">Votes</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:${S.surveyOpen?'#90d890':'#d89090'}">${S.surveyOpen?'ON':'OFF'}</div><div class="stat-lbl">Statut</div></div>`;
+
+  // live results
+  const lrEl=document.getElementById('admin-results-live');
+  if(!S.categories.length){ lrEl.innerHTML='<p class="empty">Aucune catégorie</p>'; }
+  else {
+    lrEl.innerHTML=S.categories.map(cat=>{
+      const noms=S.nominees.filter(n=>n.catId===cat.id)
+        .map(n=>({...n,cnt:votesFor(n.id)})).sort((a,b)=>b.cnt-a.cnt);
+      const total=totalInCat(cat.id);
+      const rows=noms.map((n,i)=>{
+        const pct=total>0?Math.round(n.cnt/total*100):0;
+        return `<div class="arm-row">
+          <span class="arm-rank">${i===0&&n.cnt>0?'🏆':i+1}</span>
+          <span class="arm-name">${n.title}${n.artist?' — '+n.artist:''}</span>
+          <div class="arm-bar-wrap"><div class="arm-bar" style="width:${pct}%"></div></div>
+          <span class="arm-pct">${n.cnt}v · ${pct}%</span>
+        </div>`;
+      }).join('');
+      return `<div class="arm-cat">
+        <div class="arm-head"><span>${cat.name}</span><span>${total} vote${total!==1?'s':''}</span></div>
+        <div class="arm-rows">${noms.length?rows:`<span style="font-size:11px;color:var(--cream-dim);opacity:.4">Aucun nommé</span>`}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // cat list
+  document.getElementById('admin-cat-list').innerHTML=S.categories.length
+    ?S.categories.map(c=>`<div class="list-item">
+        <div class="li-main">
+          <div class="li-name">${c.name}</div>
+          <div class="li-sub"><span style="font-size:11px;color:var(--cream-dim)">${S.nominees.filter(n=>n.catId===c.id).length} nommé(s)</span></div>
+        </div>
+        <button class="rm" onclick="removeCategory('${c.id}')">×</button>
+      </div>`).join('')
+    :'<p class="empty">Aucune catégorie</p>';
+
+  // select
+  document.getElementById('new-nom-cat').innerHTML='<option value="">— Choisir —</option>'+S.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+
+  // nominees list
+  document.getElementById('admin-nom-list').innerHTML=S.nominees.length
+    ?S.nominees.map(n=>{
+        const cat=S.categories.find(c=>c.id===n.catId);
+        return `<div class="list-item">
+          ${n.imgData?`<img src="${n.imgData}" style="width:30px;height:30px;border-radius:5px;object-fit:cover;flex-shrink:0">`:``}
+          <div class="li-main">
+            <div class="li-name">${n.title}${n.artist?' — '+n.artist:''}</div>
+            <div class="li-sub">
+              ${cat?`<span class="li-cat">${cat.name}</span>`:''}
+              ${n.audioData?`<span class="li-audio">♫ audio</span>`:''}
+            </div>
+          </div>
+          <button class="rm" onclick="removeNominee('${n.id}')">×</button>
+        </div>`;
+      }).join('')
+    :'<p class="empty">Aucun nommé</p>';
+}
+
+render();
+</script>
+</body>
+</html>
