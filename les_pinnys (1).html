@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Les Pinnys — Awards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- ═══════════════════════════════════════════════════════
+     CONFIGUREZ VOS CLÉS SUPABASE ICI
+═══════════════════════════════════════════════════════ -->
+<script>
+  const SUPABASE_URL = 'https://zyuepjikzmowkmeuraqy.supabase.co';      // ex: https://abcdefgh.supabase.co
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5dWVwamlrem1vd2ttZXVyYXF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxMzUwODAsImV4cCI6MjA5MzcxMTA4MH0.7UeN7m287avbmVdX4_KSMAqxeFw0r0glohiprRXAY4U'; // clé "anon public"
+  const ADMIN_PASSWORD = 'pinnys2025';              // changez ce mot de passe
+</script>
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a84c;--gold-l:#f0d78a;--gold-d:#8a6820;
+  --cream:#f5edda;--cream-d:#c9b88a;--cream-dim:#8a7a5a;
+  --bg:#080603;--bg2:#110d05;--bg3:#1a1408;--bg4:#221b0a;
+  --br:rgba(201,168,76,0.2);--brb:rgba(201,168,76,0.55);
+}
+html,body{min-height:100%;font-family:'Jost',sans-serif;background:var(--bg);color:var(--cream)}
+body{overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 80% 60% at 50% -10%,rgba(201,168,76,0.08) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 40% at 80% 80%,rgba(201,168,76,0.04) 0%,transparent 50%);
+  pointer-events:none;z-index:0}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;height:60px;background:rgba(8,6,3,0.95);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--br)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gold-l);letter-spacing:0.06em}
+.nav-logo em{font-style:italic;color:var(--cream-d);font-size:1rem;margin-left:3px}
+.nav-r{display:flex;align-items:center;gap:6px}
+.nav-tabs{display:flex;gap:2px;background:rgba(201,168,76,0.06);border:0.5px solid var(--br);border-radius:8px;padding:3px}
+.ntab{padding:5px 14px;border:none;background:transparent;color:var(--cream-dim);font-size:10px;font-family:'Jost',sans-serif;font-weight:500;cursor:pointer;border-radius:5px;letter-spacing:0.1em;text-transform:uppercase;transition:all .2s}
+.ntab.on{background:var(--gold);color:#080603}
+.ntab:hover:not(.on){color:var(--cream);background:rgba(201,168,76,0.12)}
+.lock-btn{background:none;border:0.5px solid var(--br);border-radius:6px;padding:5px 11px;color:var(--cream-dim);font-size:10px;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s;letter-spacing:0.06em;text-transform:uppercase}
+.lock-btn:hover{border-color:var(--gold);color:var(--gold)}
+.lock-btn.unlocked{border-color:rgba(80,160,80,0.5);color:#80c080}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 60px);margin-top:60px;padding:1.5rem 1rem;max-width:860px;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+.page.on{display:block}
+
+/* HERO */
+.hero{text-align:center;padding:2rem 0 1.5rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:26px;height:0.5px;background:var(--gold);opacity:.5}
+h1.pinnys{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;color:var(--gold-l);line-height:1;letter-spacing:0.02em}
+h1.pinnys em{font-style:italic;color:var(--cream);display:block;font-size:3.8rem}
+.hero-rule{width:60px;height:0.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.25rem auto}
+.hero-sub{color:var(--cream-dim);font-size:.82rem;font-weight:300;letter-spacing:0.04em}
+
+/* STATUS */
+.status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;border:0.5px solid;margin-bottom:1.5rem}
+.status-open{background:rgba(40,100,40,0.18);border-color:rgba(80,180,80,0.35);color:#90d890}
+.status-closed{background:rgba(100,40,40,0.18);border-color:rgba(180,80,80,0.35);color:#d89090}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.status-open .dot{background:#70c870;animation:blink 2s infinite}
+.status-closed .dot{background:#c87070}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* CAT CARDS */
+.cat-grid{display:flex;flex-direction:column;gap:1.5rem}
+.cat-card{background:var(--bg2);border:0.5px solid var(--br);border-radius:14px;overflow:hidden}
+.cat-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.25rem;background:rgba(201,168,76,0.04);border-bottom:0.5px solid var(--br)}
+.cat-name-h{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--gold-l)}
+.voted-tag{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#70c870;background:rgba(40,100,40,0.2);border:0.5px solid rgba(80,180,80,0.3);padding:2px 9px;border-radius:20px}
+
+/* NOMINEES */
+.nominees-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem;padding:1rem}
+.nom-card{position:relative;border:0.5px solid var(--br);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .22s;background:var(--bg3)}
+.nom-card:hover{border-color:rgba(201,168,76,0.45);transform:translateY(-2px)}
+.nom-card.selected{border-color:var(--gold);background:rgba(201,168,76,0.07)}
+.nom-card.is-voted{pointer-events:none}
+.nom-art{width:100%;aspect-ratio:1;background:var(--bg4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:2.2rem;color:rgba(201,168,76,0.2)}
+.nom-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.audio-btn{position:absolute;bottom:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(8,6,3,0.85);border:0.5px solid var(--brb);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;z-index:3}
+.audio-btn svg{width:10px;height:10px;fill:var(--gold);pointer-events:none}
+.audio-btn:hover,.audio-btn.playing{background:var(--gold)}
+.audio-btn:hover svg,.audio-btn.playing svg{fill:#080603}
+.nom-check{position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0);transition:all .2s;z-index:3}
+.nom-card.selected .nom-check{opacity:1;transform:scale(1)}
+.nom-check svg{width:10px;height:10px;fill:#080603;pointer-events:none}
+.nom-info{padding:.6rem .7rem}
+.nom-title{font-size:12px;font-weight:500;color:var(--cream);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nom-artist{font-size:10px;color:var(--cream-dim);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vote-row{display:flex;justify-content:flex-end;padding:.25rem 1rem 1rem}
+.vote-btn{padding:9px 22px;background:var(--gold);color:#080603;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.vote-btn:hover{background:var(--gold-l)}
+.vote-btn:disabled{background:rgba(201,168,76,0.12);color:var(--cream-dim);cursor:default}
+
+/* RESULTS */
+.page-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold-l);margin-bottom:.2rem;font-weight:300}
+.page-sub{color:var(--cream-dim);font-size:11px;margin-bottom:1.5rem;letter-spacing:0.03em}
+.res-grid{display:flex;flex-direction:column;gap:1.25rem}
+.res-card{background:var(--bg2);border:0.5px solid var(--br);border-radius:14px;overflow:hidden}
+.res-head{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.25rem;border-bottom:0.5px solid var(--br);background:rgba(201,168,76,0.04)}
+.res-head h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-l);font-weight:400}
+.res-total{font-size:10px;color:var(--cream-dim)}
+.res-body{padding:.875rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
+.res-row{display:flex;align-items:center;gap:.75rem}
+.res-rank{font-size:14px;width:20px;text-align:center;flex-shrink:0}
+.res-thumb{width:34px;height:34px;border-radius:6px;background:var(--bg4);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1rem;color:rgba(201,168,76,.25)}
+.res-thumb img{width:100%;height:100%;object-fit:cover}
+.res-info{flex:1;min-width:0}
+.res-name{font-size:12px;font-weight:500;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-bar-wrap{height:3px;background:rgba(201,168,76,0.1);border-radius:2px;margin-top:4px}
+.res-bar{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold));border-radius:2px;transition:width .8s}
+.res-pct{font-size:11px;font-weight:500;color:var(--gold);min-width:34px;text-align:right}
+.winner-crown{font-size:9px;color:#f0d050;background:rgba(240,208,80,0.1);border:0.5px solid rgba(240,208,80,0.3);padding:2px 7px;border-radius:20px}
+
+/* ADMIN */
+.a-card{background:var(--bg2);border:0.5px solid var(--br);border-radius:14px;padding:1.25rem;margin-bottom:1rem}
+.a-card h3{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold-l);font-weight:400;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:0.5px solid var(--br)}
+.fg{margin-bottom:.75rem}
+.lbl{display:block;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:4px}
+input[type=text],input[type=password],select{width:100%;padding:9px 12px;background:rgba(201,168,76,0.06);border:0.5px solid var(--br);border-radius:7px;color:var(--cream);font-family:'Jost',sans-serif;font-size:12px;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,input[type=password]:focus,select:focus{border-color:var(--gold)}
+input::placeholder{color:rgba(201,168,76,0.25)}
+select option{background:#1a1408;color:var(--cream)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+
+.file-drop{border:0.5px dashed rgba(201,168,76,0.28);border-radius:7px;padding:.75rem;text-align:center;cursor:pointer;transition:all .2s;background:rgba(201,168,76,0.02)}
+.file-drop:hover{border-color:var(--gold);background:rgba(201,168,76,0.06)}
+.file-drop input{display:none}
+.fdlabel{font-size:11px;color:var(--cream-dim);cursor:pointer;pointer-events:none}
+.fdlabel span{color:var(--gold)}
+.fname{font-size:10px;color:#80c080;margin-top:3px}
+
+.btn-gold{display:inline-flex;align-items:center;gap:5px;padding:9px 20px;background:var(--gold);color:#080603;border:none;border-radius:7px;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-outline{display:inline-flex;align-items:center;padding:9px 20px;background:transparent;color:var(--gold);border:0.5px solid var(--brb);border-radius:7px;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:rgba(201,168,76,0.1)}
+.ctrl-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.875rem}
+.ctrl-row button{flex:1;min-width:110px;padding:10px 14px;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;cursor:pointer;border-radius:7px;letter-spacing:0.08em;text-transform:uppercase;transition:all .2s;border:0.5px solid}
+.c-open{background:rgba(40,100,40,0.18);color:#90d890;border-color:rgba(80,180,80,0.35)}
+.c-open:hover{background:rgba(40,100,40,0.32)}
+.c-close{background:rgba(100,40,40,0.18);color:#d89090;border-color:rgba(180,80,80,0.35)}
+.c-close:hover{background:rgba(100,40,40,0.32)}
+.c-reset{background:rgba(201,168,76,0.06);color:var(--cream-dim);border-color:var(--br)}
+.c-reset:hover{background:rgba(201,168,76,0.13)}
+
+.item-list{display:flex;flex-direction:column;gap:.35rem;max-height:200px;overflow-y:auto;margin-top:.6rem}
+.list-item{display:flex;align-items:center;gap:.5rem;padding:6px 9px;background:rgba(201,168,76,0.03);border-radius:6px;font-size:11px;border:0.5px solid var(--br)}
+.li-main{flex:1;min-width:0}
+.li-name{color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li-sub{display:flex;gap:5px;margin-top:2px;align-items:center}
+.li-cat{font-size:9px;color:var(--gold);background:rgba(201,168,76,0.1);padding:1px 6px;border-radius:20px}
+.li-audio{font-size:9px;color:#70c870}
+.rm{background:none;border:none;color:rgba(200,80,80,0.4);font-size:16px;cursor:pointer;padding:0 3px;transition:color .2s;line-height:1;flex-shrink:0}
+.rm:hover{color:#d06060}
+
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+@media(min-width:500px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-box{background:rgba(201,168,76,0.04);border:0.5px solid var(--br);border-radius:9px;padding:.75rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold-l);font-weight:300;line-height:1}
+.stat-lbl{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream-dim);margin-top:3px}
+
+.arm-cat{background:rgba(201,168,76,0.03);border:0.5px solid var(--br);border-radius:9px;overflow:hidden;margin-bottom:.5rem}
+.arm-head{padding:.55rem .9rem;border-bottom:0.5px solid var(--br);font-size:11px;font-weight:500;color:var(--gold-l);display:flex;justify-content:space-between;align-items:center}
+.arm-head span{color:var(--cream-dim);font-weight:300;font-size:10px}
+.arm-rows{padding:.55rem .9rem;display:flex;flex-direction:column;gap:.38rem}
+.arm-row{display:flex;align-items:center;gap:.5rem;font-size:11px}
+.arm-rank{width:18px;text-align:center;color:var(--cream-dim);flex-shrink:0;font-size:10px}
+.arm-name{flex:1;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.arm-bar-wrap{width:60px;height:3px;background:rgba(201,168,76,0.1);border-radius:2px;flex-shrink:0}
+.arm-bar{height:100%;background:var(--gold);border-radius:2px;transition:width .6s}
+.arm-pct{color:var(--gold);font-size:10px;min-width:48px;text-align:right;flex-shrink:0}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(8,6,3,0.93);z-index:500;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.modal{background:var(--bg2);border:0.5px solid var(--brb);border-radius:14px;padding:2rem;width:320px;max-width:92vw;text-align:center}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold-l);margin-bottom:.4rem;font-weight:300}
+.modal p{color:var(--cream-dim);font-size:11px;margin-bottom:1.25rem;line-height:1.6}
+.modal input{width:100%;padding:11px 14px;background:rgba(201,168,76,0.06);border:0.5px solid var(--brb);border-radius:7px;color:var(--cream);font-family:'Jost',sans-serif;font-size:14px;outline:none;text-align:center;letter-spacing:0.2em;margin-bottom:.6rem}
+.modal-err{color:#d08080;font-size:11px;margin-bottom:.6rem;min-height:14px}
+.modal-btns{display:flex;gap:.6rem}
+.modal-btns button{flex:1}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--bg2);border:0.5px solid var(--brb);color:var(--gold-l);padding:9px 20px;border-radius:7px;font-size:11px;z-index:999;opacity:0;transition:all .3s;pointer-events:none;letter-spacing:0.04em;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* LOADER */
+.loader{display:flex;align-items:center;justify-content:center;padding:3rem;color:var(--cream-dim);font-size:12px;gap:8px;letter-spacing:0.1em}
+.spinner{width:16px;height:16px;border:1.5px solid rgba(201,168,76,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.empty{text-align:center;color:var(--cream-dim);font-size:12px;padding:1.5rem;opacity:.45;font-weight:300}
+.sep{height:0.5px;background:var(--br);margin:.75rem 0}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.2);border-radius:2px}
+
+/* SETUP BANNER */
+.setup-banner{background:rgba(180,100,20,0.15);border:0.5px solid rgba(220,150,40,0.4);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1.25rem;font-size:12px;color:#e0b870;line-height:1.6}
+.setup-banner strong{color:var(--gold-l);display:block;margin-bottom:.3rem;font-size:13px}
+.setup-banner code{background:rgba(201,168,76,0.12);padding:1px 5px;border-radius:3px;font-family:monospace;font-size:11px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">Les Pinnys<em>Awards</em></div>
+  <div class="nav-r">
+    <div class="nav-tabs">
+      <button class="ntab on" onclick="gotoPage('vote',this)">Voter</button>
+      <button class="ntab" onclick="gotoPage('results',this)">Résultats</button>
+    </div>
+    <button class="lock-btn" id="admin-btn" onclick="openAdminModal()">⚙ Admin</button>
+  </div>
+</nav>
+
+<!-- VOTE -->
+<div class="page on" id="page-vote">
+  <div class="hero">
+    <div class="hero-eyebrow">Cérémonie des Awards</div>
+    <h1 class="pinnys">Les<em>Pinnys</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Votez pour vos favoris · un seul vote par catégorie</p>
+  </div>
+  <div style="text-align:center" id="vote-status-wrap"></div>
+  <div id="vote-cats"><div class="loader"><div class="spinner"></div>Chargement…</div></div>
+  <div style="height:3rem"></div>
+</div>
+
+<!-- RESULTS (public) -->
+<div class="page" id="page-results">
+  <h2 class="page-title">Résultats</h2>
+  <p class="page-sub">Classement en temps réel — mis à jour à chaque vote</p>
+  <div id="pub-results"><div class="loader"><div class="spinner"></div>Chargement…</div></div>
+  <div style="height:3rem"></div>
+</div>
+
+<!-- ADMIN -->
+<div class="page" id="page-admin">
+  <h2 class="page-title">Panneau Admin</h2>
+  <p class="page-sub">Gérez les catégories, nommés, audio et le déroulement du vote</p>
+  <div id="setup-warn"></div>
+
+  <div class="a-card">
+    <h3>Contrôle du vote</h3>
+    <div id="admin-status-wrap" style="margin-bottom:.875rem"></div>
+    <div class="ctrl-row">
+      <button class="c-open" onclick="openVote()">▶ Ouvrir</button>
+      <button class="c-close" onclick="closeVote()">■ Fermer</button>
+      <button class="c-reset" onclick="resetVotes()">↺ Reset votes</button>
+    </div>
+  </div>
+
+  <div class="a-card">
+    <h3>Statistiques</h3>
+    <div class="stats-grid" id="admin-stats-grid"></div>
+  </div>
+
+  <div class="a-card">
+    <h3>Résultats en direct</h3>
+    <div id="admin-results-live"></div>
+  </div>
+
+  <div class="a-card">
+    <h3>Nouvelle catégorie</h3>
+    <div class="fg">
+      <label class="lbl">Nom de la catégorie</label>
+      <input type="text" id="new-cat-name" placeholder="Ex : Chanson de l'année">
+    </div>
+    <button class="btn-gold" onclick="addCategory()">+ Ajouter</button>
+    <div class="sep"></div>
+    <label class="lbl">Catégories</label>
+    <div class="item-list" id="admin-cat-list"></div>
+  </div>
+
+  <div class="a-card">
+    <h3>Nouveau nommé</h3>
+    <div class="row2">
+      <div class="fg"><label class="lbl">Titre / Nom</label><input type="text" id="new-nom-title" placeholder="Ex : Blinding Lights"></div>
+      <div class="fg"><label class="lbl">Artiste</label><input type="text" id="new-nom-artist" placeholder="Ex : The Weeknd"></div>
+    </div>
+    <div class="fg"><label class="lbl">Catégorie</label><select id="new-nom-cat"><option value="">— Choisir —</option></select></div>
+    <div class="fg">
+      <label class="lbl">Pochette / Image</label>
+      <div class="file-drop" onclick="document.getElementById('img-up').click()">
+        <input type="file" id="img-up" accept="image/*" onchange="handleImg(this)">
+        <div class="fdlabel">Glisser ou <span>parcourir</span> — JPG, PNG</div>
+        <div class="fname" id="img-name"></div>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="lbl">Fichier audio (MP3, WAV…)</label>
+      <div class="file-drop" onclick="document.getElementById('audio-up').click()">
+        <input type="file" id="audio-up" accept="audio/*" onchange="handleAudio(this)">
+        <div class="fdlabel">Glisser ou <span>parcourir</span> — MP3, WAV, OGG</div>
+        <div class="fname" id="audio-name"></div>
+      </div>
+    </div>
+    <button class="btn-gold" onclick="addNominee()">+ Ajouter le nommé</button>
+    <div class="sep"></div>
+    <label class="lbl">Nommés existants</label>
+    <div class="item-list" id="admin-nom-list"></div>
+  </div>
+
+  <div style="height:3rem"></div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="modal-bg" id="pwd-modal" style="display:none">
+  <div class="modal">
+    <h2>Espace Admin</h2>
+    <p>Entrez le mot de passe pour accéder au panneau d'administration</p>
+    <input type="password" id="pwd-inp" placeholder="••••••" onkeydown="if(event.key==='Enter')checkPwd()">
+    <div class="modal-err" id="pwd-err"></div>
+    <div class="modal-btns">
+      <button class="btn-outline" onclick="closePwdModal()">Annuler</button>
+      <button class="btn-gold" onclick="checkPwd()">Entrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════
+//  INIT SUPABASE
+// ════════════════════════════════════════════
+let sb = null;
+let isConfigured = false;
+
+function initSupabase(){
+  if(SUPABASE_URL === 'VOTRE_SUPABASE_URL' || SUPABASE_ANON_KEY === 'VOTRE_SUPABASE_ANON_KEY'){
+    isConfigured = false;
+    document.getElementById('setup-warn').innerHTML = `
+      <div class="setup-banner">
+        <strong>⚠ Configuration Supabase requise</strong>
+        Remplacez <code>VOTRE_SUPABASE_URL</code> et <code>VOTRE_SUPABASE_ANON_KEY</code>
+        en haut du fichier HTML avec vos vraies clés Supabase.<br>
+        Consultez le guide <strong>GUIDE_SUPABASE.md</strong> fourni avec ce fichier.
+      </div>`;
+    return false;
+  }
+  try {
+    sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    isConfigured = true;
+    return true;
+  } catch(e){
+    console.error('Supabase init error:', e);
+    isConfigured = false;
+    return false;
+  }
+}
+
+// ════════════════════════════════════════════
+//  LOCAL STATE (audio + session)
+// ════════════════════════════════════════════
+const LOCAL = {
+  adminUnlocked: false,
+  surveyOpen: false,
+  categories: [],
+  nominees: [],
+  votes: {},      // { catId: nomineeId } — résultats agrégés
+  userVotes: {},  // catId: nomineeId — votes de CET appareil (session)
+  pendingSel: {}, // catId: nomineeId — sélection avant confirmation
+  _audios: {}
+};
+
+// voter ID unique par navigateur
+let VOTER_ID = localStorage.getItem('pinnys_voter_id');
+if(!VOTER_ID){ VOTER_ID = 'v_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); localStorage.setItem('pinnys_voter_id', VOTER_ID); }
+
+let _pendingImg = null, _pendingAudio = null, _pendingAudioName = '';
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+
+// ════════════════════════════════════════════
+//  AUDIO
+// ════════════════════════════════════════════
+let _curAudio = null, _curBtn = null;
+function iconPlay(){ return `<svg viewBox="0 0 10 12"><polygon points="0,0 10,6 0,12"/></svg>`; }
+function iconPause(){ return `<svg viewBox="0 0 10 12"><rect x="0" y="0" width="3.5" height="12"/><rect x="6.5" y="0" width="3.5" height="12"/></svg>`; }
+
+function playAudio(nomId, btn, evt){
+  if(evt) evt.stopPropagation();
+  const nom = LOCAL.nominees.find(n=>n.id===nomId);
+  if(!nom||!nom.audio_data) return;
+  if(_curAudio && _curBtn && _curBtn!==btn){
+    _curAudio.pause(); _curAudio.currentTime=0;
+    _curBtn.classList.remove('playing'); _curBtn.innerHTML=iconPlay();
+    _curAudio=null; _curBtn=null;
+  }
+  if(!LOCAL._audios[nomId]){
+    LOCAL._audios[nomId] = new Audio(nom.audio_data);
+    LOCAL._audios[nomId].onended = ()=>{
+      btn.classList.remove('playing'); btn.innerHTML=iconPlay();
+      _curAudio=null; _curBtn=null;
+    };
+  }
+  const a = LOCAL._audios[nomId];
+  if(a.paused){ a.play(); btn.classList.add('playing'); btn.innerHTML=iconPause(); _curAudio=a; _curBtn=btn; }
+  else { a.pause(); a.currentTime=0; btn.classList.remove('playing'); btn.innerHTML=iconPlay(); _curAudio=null; _curBtn=null; }
+}
+
+// ════════════════════════════════════════════
+//  FILE HANDLERS
+// ════════════════════════════════════════════
+function handleImg(input){
+  const f=input.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=e=>{ _pendingImg=e.target.result; document.getElementById('img-name').textContent='✓ '+f.name; };
+  r.readAsDataURL(f);
+}
+function handleAudio(input){
+  const f=input.files[0]; if(!f) return;
+  _pendingAudioName=f.name; document.getElementById('audio-name').textContent='✓ '+f.name;
+  const r=new FileReader();
+  r.onload=e=>{ _pendingAudio=e.target.result; };
+  r.readAsDataURL(f);
+}
+
+// ════════════════════════════════════════════
+//  NAV
+// ════════════════════════════════════════════
+function gotoPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  if(btn) btn.classList.add('on');
+  renderAll();
+}
+function openAdminModal(){
+  if(LOCAL.adminUnlocked){ gotoPage('admin',null); return; }
+  document.getElementById('pwd-modal').style.display='flex';
+  setTimeout(()=>document.getElementById('pwd-inp').focus(),60);
+}
+function closePwdModal(){
+  document.getElementById('pwd-modal').style.display='none';
+  document.getElementById('pwd-inp').value='';
+  document.getElementById('pwd-err').textContent='';
+}
+function checkPwd(){
+  if(document.getElementById('pwd-inp').value===ADMIN_PASSWORD){
+    LOCAL.adminUnlocked=true;
+    const b=document.getElementById('admin-btn');
+    b.classList.add('unlocked'); b.textContent='⚙ Admin ✓';
+    closePwdModal(); toast('Accès admin accordé ✓');
+    gotoPage('admin',null);
+  } else {
+    document.getElementById('pwd-err').textContent='Mot de passe incorrect';
+    document.getElementById('pwd-inp').value=''; document.getElementById('pwd-inp').focus();
+  }
+}
+
+// ════════════════════════════════════════════
+//  SUPABASE DATA LAYER
+// ════════════════════════════════════════════
+async function loadAll(){
+  if(!isConfigured){ renderAll(); return; }
+  try {
+    const [catRes, nomRes, voteRes, settRes] = await Promise.all([
+      sb.from('categories').select('*').order('created_at'),
+      sb.from('nominees').select('*').order('created_at'),
+      sb.from('votes').select('nominee_id, cat_id'),
+      sb.from('settings').select('*').eq('key','survey_open').single()
+    ]);
+    LOCAL.categories = catRes.data || [];
+    LOCAL.nominees = nomRes.data || [];
+    // Aggregate votes
+    LOCAL.votes = {};
+    (voteRes.data||[]).forEach(v=>{
+      LOCAL.votes[v.cat_id] = LOCAL.votes[v.cat_id] || {};
+      LOCAL.votes[v.cat_id][v.nominee_id] = (LOCAL.votes[v.cat_id][v.nominee_id]||0)+1;
+    });
+    LOCAL.surveyOpen = settRes.data ? settRes.data.value === 'true' : false;
+    // Load this voter's existing votes
+    const myVotes = await sb.from('votes').select('cat_id,nominee_id').eq('voter_id', VOTER_ID);
+    LOCAL.userVotes = {};
+    (myVotes.data||[]).forEach(v=>{ LOCAL.userVotes[v.cat_id]=v.nominee_id; });
+  } catch(e){ console.error('loadAll error',e); }
+  renderAll();
+}
+
+async function saveSettings(key, value){
+  if(!isConfigured) return;
+  await sb.from('settings').upsert({key, value: String(value)}, {onConflict:'key'});
+}
+
+// Realtime subscription
+function subscribeRealtime(){
+  if(!isConfigured) return;
+  sb.channel('pinnys-live')
+    .on('postgres_changes',{event:'*',schema:'public',table:'votes'}, async ()=>{ await loadAll(); })
+    .on('postgres_changes',{event:'*',schema:'public',table:'settings'}, async ()=>{ await loadAll(); })
+    .on('postgres_changes',{event:'*',schema:'public',table:'nominees'}, async ()=>{ await loadAll(); })
+    .on('postgres_changes',{event:'*',schema:'public',table:'categories'}, async ()=>{ await loadAll(); })
+    .subscribe();
+}
+
+// ════════════════════════════════════════════
+//  VOTE CONTROLS (admin)
+// ════════════════════════════════════════════
+async function openVote(){
+  LOCAL.surveyOpen=true;
+  await saveSettings('survey_open','true');
+  toast('Votes ouverts !'); renderAll();
+}
+async function closeVote(){
+  LOCAL.surveyOpen=false;
+  await saveSettings('survey_open','false');
+  toast('Votes fermés.'); renderAll();
+}
+async function resetVotes(){
+  if(!confirm('Réinitialiser TOUS les votes ? Irréversible.')) return;
+  if(isConfigured){ await sb.from('votes').delete().neq('id',0); }
+  LOCAL.votes={}; LOCAL.userVotes={}; LOCAL.pendingSel={};
+  toast('Votes réinitialisés.'); renderAll();
+}
+
+// ════════════════════════════════════════════
+//  CATEGORIES
+// ════════════════════════════════════════════
+async function addCategory(){
+  const v=document.getElementById('new-cat-name').value.trim();
+  if(!v){ toast('Entrez un nom'); return; }
+  if(isConfigured){
+    const {data,error}=await sb.from('categories').insert({name:v}).select().single();
+    if(error){ toast('Erreur : '+error.message); return; }
+    LOCAL.categories.push(data);
+  } else {
+    LOCAL.categories.push({id:uid(),name:v,created_at:new Date().toISOString()});
+  }
+  document.getElementById('new-cat-name').value='';
+  toast('Catégorie ajoutée !'); renderAll();
+}
+async function removeCategory(id){
+  if(!confirm('Supprimer cette catégorie et tous ses nommés ?')) return;
+  if(isConfigured){ await sb.from('nominees').delete().eq('cat_id',id); await sb.from('categories').delete().eq('id',id); }
+  LOCAL.categories=LOCAL.categories.filter(c=>c.id!==id);
+  LOCAL.nominees=LOCAL.nominees.filter(n=>n.cat_id!==id);
+  toast('Catégorie supprimée'); renderAll();
+}
+
+// ════════════════════════════════════════════
+//  NOMINEES
+// ════════════════════════════════════════════
+async function addNominee(){
+  const title=document.getElementById('new-nom-title').value.trim();
+  const artist=document.getElementById('new-nom-artist').value.trim();
+  const catId=document.getElementById('new-nom-cat').value;
+  if(!title){ toast('Entrez un titre'); return; }
+  if(!catId){ toast('Choisissez une catégorie'); return; }
+  const obj={cat_id:catId, title, artist, img_data:_pendingImg, audio_data:_pendingAudio, audio_name:_pendingAudioName};
+  if(isConfigured){
+    const {data,error}=await sb.from('nominees').insert(obj).select().single();
+    if(error){ toast('Erreur : '+error.message); return; }
+    LOCAL.nominees.push(data);
+  } else {
+    LOCAL.nominees.push({id:uid(),...obj,created_at:new Date().toISOString()});
+  }
+  ['new-nom-title','new-nom-artist'].forEach(id=>document.getElementById(id).value='');
+  ['img-name','audio-name'].forEach(id=>document.getElementById(id).textContent='');
+  ['img-up','audio-up'].forEach(id=>document.getElementById(id).value='');
+  _pendingImg=null; _pendingAudio=null; _pendingAudioName='';
+  toast('Nommé ajouté !'); renderAll();
+}
+async function removeNominee(id){
+  if(isConfigured){ await sb.from('nominees').delete().eq('id',id); }
+  LOCAL.nominees=LOCAL.nominees.filter(n=>n.id!==id);
+  if(LOCAL._audios[id]){LOCAL._audios[id].pause();delete LOCAL._audios[id];}
+  toast('Nommé retiré'); renderAll();
+}
+
+// ════════════════════════════════════════════
+//  VOTING
+// ════════════════════════════════════════════
+function selectNominee(catId, nomId){
+  if(!LOCAL.surveyOpen){ toast('Le vote est fermé'); return; }
+  if(LOCAL.userVotes[catId]){ toast('Vous avez déjà voté dans cette catégorie'); return; }
+  LOCAL.pendingSel[catId]=nomId;
+  renderVoteTab();
+}
+async function castVote(catId){
+  const nomId=LOCAL.pendingSel[catId];
+  if(!nomId){ toast('Sélectionnez un nommé'); return; }
+  if(isConfigured){
+    const {error}=await sb.from('votes').insert({voter_id:VOTER_ID, cat_id:catId, nominee_id:nomId});
+    if(error){
+      if(error.code==='23505'){ toast('Vous avez déjà voté ici'); LOCAL.userVotes[catId]=nomId; delete LOCAL.pendingSel[catId]; renderVoteTab(); return; }
+      toast('Erreur : '+error.message); return;
+    }
+  }
+  LOCAL.userVotes[catId]=nomId;
+  LOCAL.votes[catId]=LOCAL.votes[catId]||{};
+  LOCAL.votes[catId][nomId]=(LOCAL.votes[catId][nomId]||0)+1;
+  delete LOCAL.pendingSel[catId];
+  toast('Vote enregistré ✓'); renderAll();
+}
+
+// ════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════
+function votesFor(catId, nomId){ return (LOCAL.votes[catId]||{})[nomId]||0; }
+function totalInCat(catId){ return Object.values(LOCAL.votes[catId]||{}).reduce((s,v)=>s+v,0); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2500); }
+
+// ════════════════════════════════════════════
+//  RENDER
+// ════════════════════════════════════════════
+function renderAll(){ renderVoteTab(); renderPublicResults(); if(LOCAL.adminUnlocked) renderAdminPage(); }
+
+function renderVoteTab(){
+  document.getElementById('vote-status-wrap').innerHTML = LOCAL.surveyOpen
+    ?`<div class="status-pill status-open"><div class="dot"></div>Vote ouvert</div>`
+    :`<div class="status-pill status-closed"><div class="dot"></div>Vote fermé</div>`;
+
+  const el=document.getElementById('vote-cats');
+  if(!LOCAL.categories.length){ el.innerHTML='<p class="empty">Aucune catégorie définie</p>'; return; }
+
+  el.innerHTML=LOCAL.categories.map(cat=>{
+    const noms=LOCAL.nominees.filter(n=>n.cat_id===cat.id);
+    const uv=LOCAL.userVotes[cat.id], ps=LOCAL.pendingSel[cat.id], voted=!!uv;
+    const cards=noms.map(nom=>{
+      const isSel=(ps===nom.id||uv===nom.id);
+      const art=nom.img_data?`<img src="${nom.img_data}" alt="">`:`♪`;
+      const aBtn=nom.audio_data?`<button class="audio-btn" id="ab-${nom.id}" onclick="playAudio('${nom.id}',this,event)">${iconPlay()}</button>`:'';
+      return `<div class="nom-card${isSel?' selected':''}${voted?' is-voted':''}" onclick="selectNominee('${cat.id}','${nom.id}')">
+        <div class="nom-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,8.5 11,1" stroke="#080603" stroke-width="2" fill="none"/></svg></div>
+        <div class="nom-art">${art}${aBtn}</div>
+        <div class="nom-info"><div class="nom-title">${nom.title}</div>${nom.artist?`<div class="nom-artist">${nom.artist}</div>`:''}</div>
+      </div>`;
+    }).join('');
+    return `<div class="cat-card">
+      <div class="cat-head"><span class="cat-name-h">${cat.name}</span>${voted?`<span class="voted-tag">✓ Voté</span>`:''}</div>
+      <div class="nominees-grid">${noms.length?cards:`<p class="empty" style="grid-column:1/-1">Aucun nommé</p>`}</div>
+      ${!voted&&noms.length&&LOCAL.surveyOpen?`<div class="vote-row"><button class="vote-btn"${!ps?' disabled':''} onclick="castVote('${cat.id}')">Confirmer mon vote</button></div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderPublicResults(){
+  const el=document.getElementById('pub-results');
+  if(!LOCAL.categories.length){ el.innerHTML='<p class="empty">Aucune catégorie</p>'; return; }
+  const medals=['🏆','🥈','🥉'];
+  el.innerHTML=LOCAL.categories.map(cat=>{
+    const noms=LOCAL.nominees.filter(n=>n.cat_id===cat.id)
+      .map(n=>({...n,cnt:votesFor(cat.id,n.id)})).sort((a,b)=>b.cnt-a.cnt);
+    const total=totalInCat(cat.id);
+    const rows=noms.map((n,i)=>{
+      const pct=total>0?Math.round(n.cnt/total*100):0;
+      return `<div class="res-row">
+        <span class="res-rank">${medals[i]||''}</span>
+        <div class="res-thumb">${n.img_data?`<img src="${n.img_data}">`:'♪'}</div>
+        <div class="res-info">
+          <div class="res-name">${n.title}${n.artist?` <span style="color:var(--cream-dim);font-weight:300">— ${n.artist}</span>`:''}</div>
+          <div class="res-bar-wrap"><div class="res-bar" style="width:${pct}%"></div></div>
+        </div>
+        <span class="res-pct">${pct}%</span>
+        ${i===0&&n.cnt>0?`<span class="winner-crown">Gagnant</span>`:''}
+      </div>`;
+    }).join('');
+    return `<div class="res-card">
+      <div class="res-head"><h3>${cat.name}</h3><span class="res-total">${total} vote${total!==1?'s':''}</span></div>
+      <div class="res-body">${noms.length?rows:'<p class="empty">Aucun nommé</p>'}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAdminPage(){
+  document.getElementById('admin-status-wrap').innerHTML=LOCAL.surveyOpen
+    ?`<div class="status-pill status-open"><div class="dot"></div>Votes ouverts</div>`
+    :`<div class="status-pill status-closed"><div class="dot"></div>Votes fermés</div>`;
+
+  const tv=Object.values(LOCAL.votes).reduce((s,c)=>s+Object.values(c).reduce((a,b)=>a+b,0),0);
+  document.getElementById('admin-stats-grid').innerHTML=`
+    <div class="stat-box"><div class="stat-num">${LOCAL.categories.length}</div><div class="stat-lbl">Catégories</div></div>
+    <div class="stat-box"><div class="stat-num">${LOCAL.nominees.length}</div><div class="stat-lbl">Nommés</div></div>
+    <div class="stat-box"><div class="stat-num">${tv}</div><div class="stat-lbl">Votes total</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:${LOCAL.surveyOpen?'#90d890':'#d89090'}">${LOCAL.surveyOpen?'ON':'OFF'}</div><div class="stat-lbl">Statut</div></div>`;
+
+  const lrEl=document.getElementById('admin-results-live');
+  if(!LOCAL.categories.length){ lrEl.innerHTML='<p class="empty">Aucune catégorie</p>'; }
+  else {
+    lrEl.innerHTML=LOCAL.categories.map(cat=>{
+      const noms=LOCAL.nominees.filter(n=>n.cat_id===cat.id)
+        .map(n=>({...n,cnt:votesFor(cat.id,n.id)})).sort((a,b)=>b.cnt-a.cnt);
+      const total=totalInCat(cat.id);
+      const rows=noms.map((n,i)=>{
+        const pct=total>0?Math.round(n.cnt/total*100):0;
+        return `<div class="arm-row">
+          <span class="arm-rank">${i===0&&n.cnt>0?'🏆':i+1}</span>
+          <span class="arm-name">${n.title}${n.artist?' — '+n.artist:''}</span>
+          <div class="arm-bar-wrap"><div class="arm-bar" style="width:${pct}%"></div></div>
+          <span class="arm-pct">${n.cnt}v · ${pct}%</span>
+        </div>`;
+      }).join('');
+      return `<div class="arm-cat">
+        <div class="arm-head"><span>${cat.name}</span><span>${total} vote${total!==1?'s':''}</span></div>
+        <div class="arm-rows">${noms.length?rows:`<span style="font-size:10px;color:var(--cream-dim);opacity:.4">Aucun nommé</span>`}</div>
+      </div>`;
+    }).join('');
+  }
+
+  document.getElementById('admin-cat-list').innerHTML=LOCAL.categories.length
+    ?LOCAL.categories.map(c=>`<div class="list-item">
+        <div class="li-main"><div class="li-name">${c.name}</div>
+        <div class="li-sub"><span style="font-size:10px;color:var(--cream-dim)">${LOCAL.nominees.filter(n=>n.cat_id===c.id).length} nommé(s)</span></div></div>
+        <button class="rm" onclick="removeCategory('${c.id}')">×</button>
+      </div>`).join('')
+    :'<p class="empty">Aucune catégorie</p>';
+
+  document.getElementById('new-nom-cat').innerHTML='<option value="">— Choisir —</option>'+LOCAL.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+
+  document.getElementById('admin-nom-list').innerHTML=LOCAL.nominees.length
+    ?LOCAL.nominees.map(n=>{
+        const cat=LOCAL.categories.find(c=>c.id===n.cat_id);
+        return `<div class="list-item">
+          ${n.img_data?`<img src="${n.img_data}" style="width:28px;height:28px;border-radius:4px;object-fit:cover;flex-shrink:0">`:''}
+          <div class="li-main">
+            <div class="li-name">${n.title}${n.artist?' — '+n.artist:''}</div>
+            <div class="li-sub">${cat?`<span class="li-cat">${cat.name}</span>`:''}${n.audio_data?`<span class="li-audio">♫ audio</span>`:''}</div>
+          </div>
+          <button class="rm" onclick="removeNominee('${n.id}')">×</button>
+        </div>`;
+      }).join('')
+    :'<p class="empty">Aucun nommé</p>';
+}
+
+// ════════════════════════════════════════════
+//  BOOT
+// ════════════════════════════════════════════
+initSupabase();
+loadAll().then(()=>{ subscribeRealtime(); });
+</script>
+</body>
+</html>
